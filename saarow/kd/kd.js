@@ -37,8 +37,10 @@
 
   /* stage: fotorealistisches Golf-Mockup, die beiden Aufnahmen laufen in den Bildschirmen. data-kd-keep auf .kd-devices behält die alten Geräte */
   const BASE = ((document.currentScript && document.currentScript.src) || 'https://cdn.jsdelivr.net/gh/FerchStudio/oliver@main/saarow/kd/kd.js').replace(/[^/]*$/, '');
+  /* Mockup je Seite: window.KD_MOCK im Seiten-Code. Fehlt es, gilt das Golf-Mockup. null = noch kein Foto, dann bleiben die CSS-Geräte */
+  const MOCK = window.KD_MOCK === undefined ? { img: 'mockup-golf', w: 1672, h: 941, alt: 'Laptop und Handy auf einem Golfplatz, auf beiden läuft die Konzept-Website' } : window.KD_MOCK;
   const devs = $('.kd-devices');
-  if (devs && !devs.hasAttribute('data-kd-keep')) {
+  if (MOCK && devs && !devs.hasAttribute('data-kd-keep')) {
     const vids = $$('video[data-kd-video]', devs);
     const desk = vids.find(v => +v.getAttribute('width') > +v.getAttribute('height')) || vids[0];
     const phone = vids.find(v => v !== desk);
@@ -46,11 +48,17 @@
       const mk = (t, c) => { const e = document.createElement(t); if (c) e.className = c; return e; };
       const m = mk('div', 'kd-mock'), inn = mk('div', 'kd-mock-in'), sd = mk('div', 'kd-mock-scr is-desk'), sp = mk('div', 'kd-mock-scr is-phone'), img = mk('img', 'kd-mock-img');
       sd.appendChild(desk); sp.appendChild(phone);
-      img.src = BASE + 'mockup-golf-1672.webp';
-      img.srcset = BASE + 'mockup-golf-1000.webp 1000w, ' + BASE + 'mockup-golf-1672.webp 1672w';
+      const MB = MOCK.base || BASE, MW = MOCK.w || 1672;
+      img.src = MB + MOCK.img + '-' + MW + '.webp';
+      img.srcset = MB + MOCK.img + '-1000.webp 1000w, ' + MB + MOCK.img + '-' + MW + '.webp ' + MW + 'w';
       img.sizes = '(max-width: 991px) 136vw, min(96vw, 1300px)';
-      img.width = 1672; img.height = 941; img.loading = 'lazy'; img.decoding = 'async';
-      img.alt = 'Laptop und Handy auf einem Golfplatz, auf beiden läuft die Konzept-Website';
+      img.width = MW; img.height = MOCK.h || 941; img.loading = 'lazy'; img.decoding = 'async';
+      img.alt = MOCK.alt || 'Laptop und Handy, auf beiden läuft die Konzept-Website';
+      /* Bildschirm-Ausschnitte (in %, wie im Foto gemessen) als CSS-Variablen; ohne Angabe gelten die Golf-Werte aus kd.css */
+      const setBox = (el, b, pre) => { if (b) ['l', 't', 'w', 'h'].forEach((k, i) => el.style.setProperty('--kd-' + pre + k, b[i] + '%')); };
+      setBox(sd, MOCK.desk, 'd'); setBox(sp, MOCK.phone, 'p'); setBox(sp, MOCK.pv, 'v');
+      if (MOCK.skew != null) sp.style.setProperty('--kd-skew', MOCK.skew + 'deg');
+      if (MOCK.h && MW && stage) { stage.style.setProperty('--kd-mw', MW); stage.style.setProperty('--kd-mh', MOCK.h); }
       inn.append(sd, sp, img);
       /* Ferch-Hase als zarte Bildmarke rechts, angeschnitten (dekorativ) */
       const mark = mk('img', 'kd-mock-mark'); mark.src = 'https://cdn.prod.website-files.com/669e359808e6fba70b4df16a/6af5d5ab525216ccb31ff485_fx-intro-bunny.svg'; mark.alt = ''; mark.setAttribute('aria-hidden', 'true'); mark.decoding = 'async';
@@ -67,6 +75,10 @@
   $$('[data-kd-words]').forEach(p => { if (p.hasAttribute('data-gradient-wave-text')) return; p.setAttribute('data-gradient-wave-text', '');
     if (!p.hasAttribute('data-gradient-wave-color-start')) p.setAttribute('data-gradient-wave-color-start', 'rgba(243, 243, 241, 0.18)');
     if (!p.hasAttribute('data-gradient-wave-color-wave')) p.setAttribute('data-gradient-wave-color-wave', '#8B8DF7'); });
+
+  /* Farbchips im Markenbaukasten: data-kd-color setzt Fläche und lesbare Schriftfarbe */
+  $$('[data-kd-color]').forEach(c => { const hx = c.dataset.kdColor.replace('#', ''), n = parseInt(hx.length === 3 ? hx.replace(/./g, '$&$&') : hx, 16);
+    const L = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; c.style.background = '#' + hx; c.style.setProperty('--kd-chip-ink', L > .6 ? '#111111' : '#f3f3f1'); });
 
   /* before / after slider */
   $$('[data-kd-compare]').forEach(c => { const h = c.querySelector('.kd-handle'); let x = 50;
