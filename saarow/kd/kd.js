@@ -71,11 +71,37 @@
   const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = $$('[data-kd-tile]').indexOf(e.target); e.target.style.transitionDelay = (i % 3) * .08 + 's'; e.target.classList.add('is-in'); tio.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
   $$('[data-kd-tile]').forEach(el => tio.observe(el));
 
-  /* challenge cards: one is open at a time, they take turns until someone hovers */
-  $$('[data-kd-cards]').forEach(g => { const cards = $$('[data-kd-card]', g); let i = 0, t = null, user = false;
-    const show = k => cards.forEach((c, j) => c.classList.toggle('is-active', j === k));
-    cards.forEach((c, k) => { c.addEventListener('pointerenter', () => { user = true; clearInterval(t); show(k); }); c.addEventListener('click', () => { user = true; clearInterval(t); show(k); }); });
-    const io = new IntersectionObserver(es => { if (es[0].isIntersecting && !user && !RM) { clearInterval(t); t = setInterval(() => { i = (i + 1) % cards.length; show(i); }, 3200); } else clearInterval(t); }, { threshold: .4 }); io.observe(g); });
+  /* "Drei Fragen": Osmo Tab System with Autoplay Option (osmo-tabs.js, Code unverändert).
+     Desktop/Tablet: Autoplay mit Fortschrittslinie, Hover öffnet die Karte und hält den Autoplay an.
+     Handy (≤ 767 px): kein Autoplay, offen ist die Karte in der Bildschirmmitte. Start erst, wenn die Karten sichtbar sind. */
+  $$('[data-kd-cards]').forEach(g => { const cards = $$('[data-kd-card]', g); if (!cards.length || !G) return;
+    const mobile = matchMedia('(max-width: 767px)').matches, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!g.hasAttribute('data-tabs-autoplay')) g.setAttribute('data-tabs-autoplay', mobile || RM ? 'false' : 'true');
+    if (!g.hasAttribute('data-tabs-autoplay-duration')) g.setAttribute('data-tabs-autoplay-duration', '5000');
+    cards.forEach(c => { c.classList.remove('is-active'); c.setAttribute('data-tabs', 'content-item'); c.tabIndex = 0;
+      const a = c.querySelector('.kd-ch-a'); if (a && !a.closest('[data-tabs="item-details"]')) { const d = document.createElement('div'); d.className = 'kd-ch-d'; d.setAttribute('data-tabs', 'item-details'); a.before(d); d.appendChild(a); a.setAttribute('data-tabs', 'visual-item'); }
+      if (!c.querySelector('[data-tabs="item-progress"]')) { const b = document.createElement('div'); b.className = 'kd-ch-bar'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<div class="kd-ch-prog" data-tabs="item-progress"></div>'; c.appendChild(b); }
+      c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } }); });
+    g.classList.add('is-tabs');
+    let seen = false, ready = document.readyState !== 'loading', inView = false, hover = false;
+    const start = () => { if (g.getAttribute('data-tabs') === 'wrapper') return; g.setAttribute('data-tabs', 'wrapper'); if (typeof window.initTabSystem === 'function') window.initTabSystem(); };
+    /* erst nach dem DOMContentLoaded-Aufruf von Osmo starten, sonst würde das Tab-System doppelt initialisiert */
+    if (!ready) addEventListener('DOMContentLoaded', () => setTimeout(() => { ready = true; if (seen) start(); }), { once: true });
+    new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) { seen = true; if (ready) start(); } }, { threshold: .25 }).observe(g);
+    /* Autoplay hält an, solange die Maus auf den Karten liegt, die Karten nicht im Bild sind oder der Tab im Hintergrund ist */
+    const bars = $$('[data-tabs="item-progress"]', g);
+    if (g.getAttribute('data-tabs-autoplay') === 'true') G.ticker.add(() => { const hold = hover || !inView || document.hidden;
+      bars.forEach(b => G.getTweensOf(b).forEach(t => { if (t.parent === G.globalTimeline && t.paused() !== hold) t.paused(hold); })); });
+    if (mouse && !mobile) { g.addEventListener('pointerenter', () => { hover = true; }); g.addEventListener('pointerleave', () => { hover = false; });
+      /* läuft gerade ein Wechsel, ignoriert Osmo den Klick: dann kurz danach erneut versuchen, solange die Maus auf der Karte bleibt */
+      let want = null, tmr = 0;
+      const open = () => { clearTimeout(tmr); if (!want || !hover) return; if (!want.classList.contains('active')) { want.click(); if (!want.classList.contains('active')) tmr = setTimeout(open, 100); } };
+      cards.forEach(c => { c.addEventListener('pointerenter', () => { want = c; open(); }); c.addEventListener('pointerleave', () => { if (want === c) want = null; }); }); }
+    if (mobile) { let raf = 0, late = 0;
+      const pick = () => { raf = 0; if (!inView) return; const mid = innerHeight / 2; let best = null, dist = 1e9;
+        cards.forEach(c => { const r = c.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < dist) { dist = d; best = c; } });
+        if (best && !best.classList.contains('active')) best.click(); };
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(pick); clearTimeout(late); late = setTimeout(pick, 750); }, { passive: true }); } });
 
   /* putt element: the ball rolls the full width of its tile */
   $$('.kd-putt').forEach(p => { const set = () => p.style.setProperty('--kd-putt-w', p.clientWidth + 'px'); set(); addEventListener('resize', set); });

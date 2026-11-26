@@ -149,6 +149,14 @@ html.kd-seen .kd-loader{display:none}
 .kd-ch-a{margin:0;max-height:0;opacity:0;overflow:hidden;font-size:.95rem;line-height:1.5;transition:max-height .7s cubic-bezier(.16,1,.3,1),opacity .5s,margin .5s}
 .kd-ch.is-active{background:#f3f3f1;color:#0b0b0c}
 .kd-ch.is-active .kd-ch-a{max-height:10rem;opacity:.7;margin-top:1rem}
+/* Osmo Tab System: Antwort klappt per GSAP auf (Höhe + Einblenden), "active" setzt Osmo */
+.kd-ch-grid.is-tabs .kd-ch{position:relative;overflow:hidden;cursor:pointer}
+.kd-ch-grid.is-tabs .kd-ch.active{background:#f3f3f1;color:#0b0b0c;cursor:default}
+.kd-ch-grid.is-tabs .kd-ch:focus-visible{outline:2px solid var(--fx-acc);outline-offset:3px}
+.kd-ch-d{height:0;overflow:hidden}
+.kd-ch-grid.is-tabs .kd-ch-a{max-height:none;opacity:1;overflow:visible;padding-top:1rem;color:rgba(11,11,12,.7);visibility:hidden;transition:none}
+.kd-ch-bar{position:absolute;left:0;right:0;bottom:0;height:3px;pointer-events:none}
+.kd-ch-prog{width:100%;height:100%;background:var(--fx-acc);transform:scaleX(0);transform-origin:0 50%}
 
 /* feature grid (reused) */
 .kd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
