@@ -35,6 +35,31 @@
   }
   initWelcomingWordsLoader();
 
+  /* stage: fotorealistisches Golf-Mockup, die beiden Aufnahmen laufen in den Bildschirmen. data-kd-keep auf .kd-devices behält die alten Geräte */
+  const BASE = ((document.currentScript && document.currentScript.src) || 'https://cdn.jsdelivr.net/gh/FerchStudio/oliver@main/saarow/kd/kd.js').replace(/[^/]*$/, '');
+  const devs = $('.kd-devices');
+  if (devs && !devs.hasAttribute('data-kd-keep')) {
+    const vids = $$('video[data-kd-video]', devs);
+    const desk = vids.find(v => +v.getAttribute('width') > +v.getAttribute('height')) || vids[0];
+    const phone = vids.find(v => v !== desk);
+    if (desk && phone) {
+      const mk = (t, c) => { const e = document.createElement(t); if (c) e.className = c; return e; };
+      const m = mk('div', 'kd-mock'), inn = mk('div', 'kd-mock-in'), sd = mk('div', 'kd-mock-scr is-desk'), sp = mk('div', 'kd-mock-scr is-phone'), img = mk('img', 'kd-mock-img');
+      sd.appendChild(desk); sp.appendChild(phone);
+      img.src = BASE + 'mockup-golf-1672.webp';
+      img.srcset = BASE + 'mockup-golf-1000.webp 1000w, ' + BASE + 'mockup-golf-1672.webp 1672w';
+      img.sizes = '(max-width: 767px) 136vw, min(92vw, 1400px)';
+      img.width = 1672; img.height = 941; img.loading = 'lazy'; img.decoding = 'async';
+      img.alt = 'Laptop und Handy auf einem Golfplatz, auf beiden läuft die Konzept-Website';
+      inn.append(sd, sp, img);
+      const logo = mk('div', 'kd-mock-logo'); logo.setAttribute('role', 'img'); logo.setAttribute('aria-label', 'Ferch Studio');
+      const CDN = 'https://cdn.prod.website-files.com/669e359808e6fba70b4df16a/';
+      [['6af5d5ab525216ccb31ff485_fx-intro-bunny.svg', 'kd-mock-bunny'], ['6af5d5aa643be919348b397c_fx-intro-wordmark.svg', 'kd-mock-word']].forEach(([f, c]) => { const i = mk('img', c); i.src = CDN + f; i.alt = ''; i.decoding = 'async'; logo.appendChild(i); });
+      m.append(inn, logo);
+      devs.replaceWith(m);
+    }
+  }
+
   /* videos play only while visible. Stumm + Endlosschleife, sonst verweigert Chrome/Safari das automatische Abspielen */
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; if (!RM) v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });
   $$('video[data-kd-video]').forEach(v => { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.loop = true; v.playsInline = true; vio.observe(v); });
