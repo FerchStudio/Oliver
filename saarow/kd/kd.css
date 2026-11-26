@@ -217,13 +217,13 @@ html.kd-seen .kd-loader{display:none}
 .kd-tile.is-palette{grid-column:span 5;padding:0;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:.375rem;background:transparent;min-height:clamp(20rem,36vw,30rem)}
 .kd-tile.is-palette .kd-tile-l{display:none}
 .kd-chip{border-radius:calc(var(--fx-r) * .8);padding:.8rem;display:flex;flex-direction:column;justify-content:space-between;font-size:.78rem;color:#E9E7DF}
-.kd-chip:first-child{grid-row:span 2}
+.kd-chip:first-child{grid-row:span 2}.kd-chip:first-child:nth-last-child(odd){grid-row:auto}
 .kd-chip.is-sage,.kd-chip.is-sand,.kd-chip.is-limestone,.kd-chip.is-warm-white{color:#252B28}
 .kd-chip-h{opacity:.7}
 .kd-tile.is-serif{grid-column:span 5;background:var(--kd-light,#E9E7DF);color:var(--kd-on-light,#252B28)}
 .kd-aabb{font-family:var(--kd-f-head,'Cormorant Garamond'),serif;font-weight:var(--kd-f-head-w,500);font-size:clamp(5rem,11vw,10rem);line-height:.85;letter-spacing:-.04em;margin-top:auto}
 .kd-tile.is-serif .kd-tile-meta{order:-1;margin:0 0 auto}
-.kd-tile.is-sans{grid-column:span 7;background:#d7dbff;color:#0b0b0c;display:grid;grid-template-columns:1fr auto;align-items:end}
+.kd-tile.is-sans{grid-column:span 7;background:var(--kd-sans,#d7dbff);color:var(--kd-on-sans,#0b0b0c);display:grid;grid-template-columns:1fr auto;align-items:end}
 .kd-specimen{font-family:var(--kd-f-body,Argon),sans-serif;font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.25;align-self:start}
 .kd-aabb.is-sans{font-family:var(--kd-f-body,Argon),sans-serif;font-weight:var(--kd-f-body-w,400);letter-spacing:-.06em;font-size:clamp(4.5rem,10vw,9rem);grid-column:1/-1;margin-top:1.5rem}
 .kd-tile.is-sans .kd-tile-meta{position:absolute;top:clamp(1.25rem,2.5vw,2rem);right:clamp(1.25rem,2.5vw,2rem);margin:0}
@@ -286,3 +286,5 @@ html .kd .kd2-box.is-done{background:radial-gradient(120% 100% at 20% 0%,var(--k
 .kd-devices .kd-phone:before{top:.7rem;height:.85rem;width:30%;margin-left:-15%}
 .kd-devices .kd-phone:after{content:"";position:absolute;left:50%;bottom:.42rem;width:34%;height:.22rem;margin-left:-17%;border-radius:1rem;background:rgba(243,243,241,.5)}
 .kd-devices .kd-phone video{border-radius:.3rem .3rem .55rem .55rem}
+
+@media (max-width:767px){.kd-tile.is-serif .kd-aabb{margin-bottom:1.75rem}}

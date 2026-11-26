@@ -80,6 +80,14 @@
   $$('[data-kd-color]').forEach(c => { const hx = c.dataset.kdColor.replace('#', ''), n = parseInt(hx.length === 3 ? hx.replace(/./g, '$&$&') : hx, 16);
     const L = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; c.style.background = '#' + hx; c.style.setProperty('--kd-chip-ink', L > .6 ? '#111111' : '#f3f3f1'); });
 
+  /* Wortmarke: lange Namen (z. B. ein einzelnes langes Wort) passend in die Kachel verkleinern */
+  const fitEls = $$('.kd-wordmark, .kd-aabb');
+  if (fitEls.length) { const fit = () => fitEls.forEach(el => { el.style.fontSize = ''; const t = el.closest('.kd-tile'); if (!t) return;
+      const cs = getComputedStyle(t), avail = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const r = document.createRange(); r.selectNodeContents(el); const need = Math.max(el.scrollWidth, r.getBoundingClientRect().width);
+      if (need > avail && avail > 0) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * avail / need * .97) + 'px'; });
+    fit(); document.fonts && document.fonts.ready.then(fit); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 150); }); }
+
   /* before / after slider */
   $$('[data-kd-compare]').forEach(c => { const h = c.querySelector('.kd-handle'); let x = 50;
     const set = v => { x = Math.max(0, Math.min(100, v)); c.style.setProperty('--x', x + '%'); h && h.setAttribute('aria-valuenow', Math.round(x)); };
