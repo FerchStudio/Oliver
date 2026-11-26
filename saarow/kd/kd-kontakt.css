@@ -14,6 +14,10 @@
 @media (max-width:991px){.fx_side_list{display:none}}
 @media (max-width:479px){.fx_side{margin-top:1.25rem}}
 /* Funnel rechts: Schritt mittig im freien Platz der Karte (ab 480 px) */
+/* Formular-Wrapper (Webflow .form-group ist 25em breit, .form ein 2-Spalten-Grid): Funnel über die ganze Karte */
+[data-kdc-section] .form-group{width:100%;max-width:none;height:100%;margin:0}
+[data-kdc-section] .form-group>.form{display:block;width:100%;height:100%}
+[data-kdc]{width:100%;box-sizing:border-box}
 [data-kdc].is-centered{display:flex;flex-direction:column}
 [data-kdc].is-centered>.fx_step.is-on,[data-kdc].is-centered>.fx_done{margin-top:auto;margin-bottom:auto}
 [data-kdc]{--fx-fg:#fff;--fx-bg:#111111;--fx-ac:#111111;--fx-ease:cubic-bezier(.625,.05,0,1);color:var(--fx-fg);margin-bottom:1.5rem}
