@@ -35,9 +35,14 @@
   }
   initWelcomingWordsLoader();
 
-  /* videos play only while visible */
+  /* videos play only while visible. Stumm + Endlosschleife, sonst verweigert Chrome/Safari das automatische Abspielen */
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; if (!RM) v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });
-  $$('video[data-kd-video]').forEach(v => vio.observe(v));
+  $$('video[data-kd-video]').forEach(v => { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.loop = true; v.playsInline = true; vio.observe(v); });
+
+  /* statements: Osmo Gradient Wave Text (osmo-gradient-wave.js). Die Osmo-Attribute werden hier gesetzt, im Designer überschreibbar */
+  $$('[data-kd-words]').forEach(p => { if (p.hasAttribute('data-gradient-wave-text')) return; p.setAttribute('data-gradient-wave-text', '');
+    if (!p.hasAttribute('data-gradient-wave-color-start')) p.setAttribute('data-gradient-wave-color-start', 'rgba(243, 243, 241, 0.18)');
+    if (!p.hasAttribute('data-gradient-wave-color-wave')) p.setAttribute('data-gradient-wave-color-wave', '#8B8DF7'); });
 
   /* before / after slider */
   $$('[data-kd-compare]').forEach(c => { const h = c.querySelector('.kd-handle'); let x = 50;
@@ -76,8 +81,8 @@
   $$('.kd-putt').forEach(p => { const set = () => p.style.setProperty('--kd-putt-w', p.clientWidth + 'px'); set(); addEventListener('resize', set); });
 
   if (!G || !ST || RM) { $$('.kd-statement .kd-w').forEach(w => { w.style.opacity = 1; }); return; }
-  /* statements light up word by word while scrolling */
-  $$('[data-kd-words]').forEach(p => { const w = SP ? SP.create(p, { type: 'words', wordsClass: 'kd-w' }).words : [];
+  /* statements light up word by word while scrolling (nur noch, wenn ein Statement kein Gradient Wave nutzt) */
+  $$('[data-kd-words]:not([data-gradient-wave-text])').forEach(p => { const w = SP ? SP.create(p, { type: 'words', wordsClass: 'kd-w' }).words : [];
     if (w.length) G.fromTo(w, { opacity: .18 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 82%', end: 'bottom 45%', scrub: 1 } }); });
   /* stage grows into place, image tile drifts */
   if (stage) G.fromTo(stage, { scale: .9, borderRadius: '2rem' }, { scale: 1, borderRadius: '.5rem', ease: 'none', scrollTrigger: { trigger: stage, start: 'top bottom', end: 'top 25%', scrub: 1 } });

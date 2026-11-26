@@ -32,6 +32,8 @@ html.kd-seen .kd-loader{display:none}
 .kd-hero-top{display:flex;justify-content:space-between;gap:1rem;padding-bottom:clamp(2rem,5vw,4rem)}
 .kd-title{margin:0;font-size:clamp(3.6rem,13.5vw,13rem);line-height:.88;letter-spacing:-.065em;font-weight:400;text-transform:none;color:var(--fx-ink)}
 .kd-title .kd-line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+/* Wortmasken von SplitText: Luft für Umlautpunkte und Unterlängen, ohne das Layout zu verschieben */
+.kd-title>div{padding:.16em .06em .1em;margin:-.16em -.06em -.1em}
 .kd-hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-top:clamp(2rem,4vw,3.5rem)}
 .kd-hero-lead{margin:0;max-width:36rem;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.4;color:var(--fx-mute)}
 .kd-arrow{flex:none;display:grid;place-items:center;width:clamp(3.5rem,6vw,5.5rem);height:clamp(3.5rem,6vw,5.5rem);border-radius:50%;border:1px solid var(--fx-line);color:var(--fx-ink);text-decoration:none;font-size:clamp(1.4rem,2.4vw,2rem);transition:background .3s,color .3s}
