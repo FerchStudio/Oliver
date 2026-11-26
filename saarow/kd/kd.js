@@ -48,15 +48,14 @@
       sd.appendChild(desk); sp.appendChild(phone);
       img.src = BASE + 'mockup-golf-1672.webp';
       img.srcset = BASE + 'mockup-golf-1000.webp 1000w, ' + BASE + 'mockup-golf-1672.webp 1672w';
-      img.sizes = '(max-width: 767px) 136vw, min(92vw, 1400px)';
+      img.sizes = '(max-width: 991px) 136vw, min(96vw, 1300px)';
       img.width = 1672; img.height = 941; img.loading = 'lazy'; img.decoding = 'async';
       img.alt = 'Laptop und Handy auf einem Golfplatz, auf beiden läuft die Konzept-Website';
       inn.append(sd, sp, img);
-      const logo = mk('div', 'kd-mock-logo'); logo.setAttribute('role', 'img'); logo.setAttribute('aria-label', 'Ferch Studio');
-      const CDN = 'https://cdn.prod.website-files.com/669e359808e6fba70b4df16a/';
-      [['6af5d5ab525216ccb31ff485_fx-intro-bunny.svg', 'kd-mock-bunny'], ['6af5d5aa643be919348b397c_fx-intro-wordmark.svg', 'kd-mock-word']].forEach(([f, c]) => { const i = mk('img', c); i.src = CDN + f; i.alt = ''; i.decoding = 'async'; logo.appendChild(i); });
-      m.append(inn, logo);
-      devs.replaceWith(m);
+      /* Ferch-Hase als zarte Bildmarke rechts, angeschnitten (dekorativ) */
+      const mark = mk('img', 'kd-mock-mark'); mark.src = 'https://cdn.prod.website-files.com/669e359808e6fba70b4df16a/6af5d5ab525216ccb31ff485_fx-intro-bunny.svg'; mark.alt = ''; mark.setAttribute('aria-hidden', 'true'); mark.decoding = 'async';
+      m.appendChild(inn);
+      if (stage && stage.contains(devs)) { stage.classList.add('has-mock'); stage.insertBefore(m, stage.firstChild); m.after(mark); devs.remove(); } else { m.appendChild(mark); devs.replaceWith(m); }
     }
   }
 

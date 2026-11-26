@@ -67,8 +67,8 @@ html.kd-seen .kd-loader{display:none}
 .kd-phone video,.kd-phone img{border-radius:1.7rem;display:block;width:100%}
 .kd-phone:before{content:"";position:absolute;top:1rem;left:50%;width:28%;height:.9rem;margin-left:-14%;border-radius:1rem;background:#0b0d0c;z-index:2}
 .kd-stage-cap{display:flex;justify-content:space-between;gap:1rem;margin-top:clamp(1.25rem,3vw,2rem);color:rgba(237,235,227,.6);font-size:.85rem}
-/* stage: Golf-Mockup (kd.js baut .kd-devices zu .kd-mock um), Bildschirm-Ausschnitte in % von 1672 x 941 */
-.kd-mock{position:relative;border-radius:calc(var(--fx-r) * .8);overflow:hidden;aspect-ratio:1672/941;background:#173D30;box-shadow:0 40px 90px -40px rgba(0,0,0,.75)}
+/* stage: Golf-Mockup füllt die ganze Bühne (kd.js baut .kd-devices zu .kd-mock um und setzt .has-mock). Bildschirm-Ausschnitte in % von 1672 x 941 */
+.kd-mock{position:relative;overflow:hidden}
 .kd-mock-in{position:absolute;inset:0}
 .kd-mock-img{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
 .kd-mock-scr{position:absolute;z-index:0;background:#0c0c0d;overflow:hidden}
@@ -76,10 +76,23 @@ html.kd-seen .kd-loader{display:none}
 .kd-mock-scr.is-phone{left:72.428%;top:36.451%;width:10.347%;height:38.576%}
 .kd-mock-scr video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;background:#0c0c0d;display:block}
 .kd-mock-scr.is-phone video{top:6.5%;height:93.5%}
-.kd-mock-logo{position:absolute;z-index:2;top:4%;right:2.6%;display:flex;align-items:center;gap:.6em;font-size:clamp(.62rem,1.15vw,1rem);padding:.7em 1.15em .7em .95em;border-radius:999px;background:rgba(243,243,241,.84);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
-.kd-mock-logo img{display:block;width:auto}
-.kd-mock-bunny{height:1.9em}
-.kd-mock-word{height:1.05em}
+.kd-mock:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(4,12,9,.5) 0%,rgba(4,12,9,0) 22%),linear-gradient(0deg,rgba(4,12,9,.62) 0%,rgba(4,12,9,0) 24%)}
+.kd-mock-mark{position:absolute;z-index:0;pointer-events:none;width:auto;max-width:none;height:46%;top:8%;left:85.6%;filter:invert(1);opacity:.3}
+.kd-stage.has-mock{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;align-items:end;aspect-ratio:1672/941;padding:clamp(1.25rem,2.4vw,2.25rem) clamp(1.25rem,2.8vw,2.75rem)}
+.kd-stage.has-mock>.kd-mock{position:absolute;inset:0;z-index:0;border-radius:inherit}
+.kd-stage.has-mock>.kd-stage-top{grid-column:1/-1;grid-row:1;align-self:start;position:relative;z-index:1;margin:0;color:rgba(243,243,241,.92);text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.kd-stage.has-mock>.kd-btns{grid-column:1;grid-row:3;position:relative;z-index:1;margin:0}
+.kd-stage.has-mock>.kd-stage-cap{grid-column:2;grid-row:3;position:relative;z-index:1;margin:0;flex-direction:column;align-items:flex-end;gap:.15rem;text-align:right;color:rgba(243,243,241,.82);text-shadow:0 1px 12px rgba(0,0,0,.4)}
+@media (max-width:991px){
+.kd-stage.has-mock{display:block;aspect-ratio:auto;padding:0 1.25rem 1.5rem}
+.kd-stage.has-mock>.kd-mock{position:relative;inset:auto;margin:0 -1.25rem;aspect-ratio:1672/1280;-webkit-mask-image:linear-gradient(180deg,#000 84%,rgba(0,0,0,.55) 92%,transparent 100%);mask-image:linear-gradient(180deg,#000 84%,rgba(0,0,0,.55) 92%,transparent 100%)}
+.kd-stage.has-mock .kd-mock-in{left:-17.3%;width:136%}
+.kd-stage.has-mock .kd-mock:after{background:linear-gradient(180deg,rgba(4,12,9,.5) 0%,rgba(4,12,9,0) 22%)}
+.kd-stage.has-mock>.kd-mock-mark{height:clamp(7rem,22vw,12rem);top:auto;left:auto;bottom:-.5rem;right:-1.25rem;opacity:.16}
+.kd-stage.has-mock>.kd-stage-top{position:absolute;left:1.25rem;right:1.25rem;top:1.1rem;z-index:1}
+.kd-stage.has-mock>.kd-stage-cap{align-items:flex-start;text-align:left;margin-top:1rem}
+.kd-stage.has-mock>.kd-btns{margin-top:1.5rem}
+}
 
 /* marquee */
 .kd-marquee{margin:clamp(3rem,6vw,5rem) calc(-1 * clamp(1rem,3vw,2.5rem)) 0;border-top:1px solid var(--fx-line);border-bottom:1px solid var(--fx-line);overflow:hidden;white-space:nowrap;padding:1.2rem 0}
@@ -249,4 +262,4 @@ html.kd-seen .kd-loader{display:none}
 
 @media (max-width:991px){.kd-brief-grid{grid-template-columns:1fr 1fr}.kd-stats{grid-template-columns:1fr 1fr}.kd-stat:nth-child(2){border-right:0}.kd-stat:nth-child(3){padding-left:0}.kd-stat:nth-child(n+3){padding-top:2.5rem}.kd-grid,.kd-ch-grid{grid-template-columns:1fr 1fr}.kd-metrics{grid-template-columns:repeat(3,1fr)}.kd-scores{grid-template-columns:1fr}
  .kd-tile.is-wordmark,.kd-tile.is-palette,.kd-tile.is-serif,.kd-tile.is-sans,.kd-tile.is-image,.kd-tile.is-element{grid-column:span 12}.kd-cols{grid-template-columns:1fr}}
-@media (max-width:767px){.kd-mock{aspect-ratio:4/3}.kd-mock-in{inset:auto;left:-17.3%;top:50%;width:136%;height:auto;aspect-ratio:1672/941;transform:translateY(-50%)}.kd-mock-logo{font-size:.5rem;top:5%;right:4%}.kd-hero-top{flex-direction:column;gap:.5rem}.kd-hero-row{flex-direction:column;align-items:flex-start}.kd-devices{grid-template-columns:1fr;justify-items:center}.kd-laptop{width:100%}.kd-phone{width:62%}.kd-grid,.kd-ch-grid,.kd-phones{grid-template-columns:1fr}.kd-ch{min-height:15rem}.kd-metrics{grid-template-columns:1fr 1fr}.kd-compare{aspect-ratio:4/3}.kd-stage-cap{flex-direction:column}.kd-rings small{font-size:.7rem}.kd-stat-v{font-size:clamp(3rem,15vw,4.5rem)}.kd-stat{padding-right:1rem}.kd-stat:nth-child(even){padding-left:1rem}.kd-role{grid-template-columns:2.2rem 1fr}.kd-role-w{display:none}.kd-tile.is-sans{grid-template-columns:1fr}.kd-tile.is-sans .kd-tile-meta{position:static;margin:1rem 0 2rem}}
+@media (max-width:767px){.kd-hero-top{flex-direction:column;gap:.5rem}.kd-hero-row{flex-direction:column;align-items:flex-start}.kd-devices{grid-template-columns:1fr;justify-items:center}.kd-laptop{width:100%}.kd-phone{width:62%}.kd-grid,.kd-ch-grid,.kd-phones{grid-template-columns:1fr}.kd-ch{min-height:15rem}.kd-metrics{grid-template-columns:1fr 1fr}.kd-compare{aspect-ratio:4/3}.kd-stage-cap{flex-direction:column}.kd-rings small{font-size:.7rem}.kd-stat-v{font-size:clamp(3rem,15vw,4.5rem)}.kd-stat{padding-right:1rem}.kd-stat:nth-child(even){padding-left:1rem}.kd-role{grid-template-columns:2.2rem 1fr}.kd-role-w{display:none}.kd-tile.is-sans{grid-template-columns:1fr}.kd-tile.is-sans .kd-tile-meta{position:static;margin:1rem 0 2rem}}
