@@ -111,6 +111,7 @@ function initAfterEnterFunctions(next) {
   if (has("[data-gallery]")) initLightboxes();
   if (has("[data-locator-init]")) initStoreLocator();
   if (has("[data-hotel-map]")) initHotelMap(nextPage);
+  if (window.fsConsent) window.fsConsent.scan(nextPage);
   initFooterWord();
   initDeDates(nextPage);
 
@@ -1459,6 +1460,14 @@ function loadMapLibre() {
   return __maplibre;
 }
 
+/* Datenschutz: Kartenkacheln (OpenFreeMap) erst nach Zustimmung laden. Der Hinweis kommt aus consent/consent.js.
+   Fehlt das Skript, bleibt die Karte aus, außer es liegt schon eine Zustimmung vor. */
+function consentGate(el, run) {
+  if (window.fsConsent) return window.fsConsent.gate(el, run, "map");
+  if (document.readyState === "loading") return document.addEventListener("DOMContentLoaded", () => consentGate(el, run), { once: true });
+  try { if (localStorage.getItem("fs-consent-classik") === "all") run(); } catch (e) {}
+}
+
 /* Anfahrt: Karte mit Hotel-Pin */
 function initHotelMap(scope) {
   scope.querySelectorAll("[data-hotel-map]:not([data-ready])").forEach(wrap => {
@@ -1480,7 +1489,7 @@ function initHotelMap(scope) {
       });
     }).catch(() => {});
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); boot(); } }, { rootMargin: "600px 0px" });
-    io.observe(wrap);
+    consentGate(canvas, () => io.observe(wrap));
   });
 }
 
@@ -1495,7 +1504,7 @@ function initStoreLocator() {
   };
   // Karte erst laden, wenn der Hotelfinder in die Nähe kommt
   const io = new IntersectionObserver((entries) => { if (entries.some(e => e.isIntersecting)) { io.disconnect(); boot(); } }, { rootMargin: "800px 0px" });
-  io.observe(wrapper);
+  consentGate(wrapper.querySelector("[data-locator-map]") || wrapper, () => io.observe(wrapper));
 }
 
 function locatorReadLocations(wrapper) {
